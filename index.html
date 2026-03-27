@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pompompurin 💛 | Sei più Pompompurin di Edo?</title>
+  <meta name="description" content="Mini sito kawaii su Pompompurin con quiz super cute: Sei più Pompompurin di Edo?" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #fff8e7;
+      --yellow: #ffe28a;
+      --yellow-deep: #f6c85b;
+      --pink: #ffd1dc;
+      --pink-deep: #ff9eb5;
+      --choco: #6f4e37;
+      --brown: #8a5a44;
+      --white: #ffffff;
+      --shadow: 0 10px 24px rgba(138, 90, 68, 0.16);
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      font-family: "Nunito", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 10% 20%, #fffdf6 0%, transparent 30%),
+        radial-gradient(circle at 90% 10%, #ffeef3 0%, transparent 30%),
+        linear-gradient(180deg, var(--cream), #fff2e8);
+      color: var(--brown);
+      min-height: 100vh;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      width: min(980px, 92vw);
+      margin: 0 auto;
+      padding: 18px 0 38px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #fff2bf;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin: 16px 0;
+      backdrop-filter: blur(1px);
+    }
+
+    h1, h2, h3 {
+      font-family: "Baloo 2", "Nunito", sans-serif;
+      margin: 0 0 10px;
+      color: var(--choco);
+      line-height: 1.1;
+    }
+
+    h1 { font-size: clamp(2rem, 7vw, 3.2rem); }
+    h2 { font-size: clamp(1.5rem, 5vw, 2.2rem); }
+
+    .hero {
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 15%, #fff6c8 0, transparent 38%),
+        radial-gradient(circle at 82% 80%, #ffdce7 0, transparent 36%),
+        linear-gradient(140deg, #fff8d4, #ffeec0);
+    }
+
+    .hero .blob {
+      display: inline-block;
+      width: 140px;
+      height: 140px;
+      border-radius: 42% 58% 57% 43% / 42% 43% 57% 58%;
+      background: var(--yellow);
+      border: 4px solid #f4bf4f;
+      position: relative;
+      margin: 6px auto 12px;
+      animation: bounce 2.1s infinite ease-in-out;
+      box-shadow: 0 10px 18px rgba(246, 200, 91, 0.4);
+    }
+
+    .ear {
+      position: absolute;
+      width: 36px;
+      height: 26px;
+      background: #7c5b44;
+      border-radius: 50px;
+      top: -7px;
+    }
+
+    .ear.left { left: 28px; transform: rotate(-20deg); }
+    .ear.right { right: 28px; transform: rotate(20deg); }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      transform: translateY(6px);
+    }
+
+    .eye {
+      width: 8px;
+      height: 8px;
+      background: #3a2a1e;
+      border-radius: 50%;
+    }
+
+    .nose {
+      position: absolute;
+      width: 14px;
+      height: 9px;
+      background: #8a5a44;
+      border-radius: 10px;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: .94rem;
+      background: var(--pink);
+      color: #79384b;
+      border: 2px solid #ffc2d2;
+    }
+
+    .lead { font-size: 1.02rem; margin: 8px 0 0; }
+
+    .about p { margin: 0; }
+
+    .quiz .question-title {
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    button.option,
+    .btn {
+      border: 0;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-weight: 800;
+      font-size: .98rem;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, background .2s ease;
+      box-shadow: 0 6px 14px rgba(138, 90, 68, .12);
+    }
+
+    button.option {
+      background: #fff;
+      border: 2px solid #ffe2a3;
+      color: #6f4e37;
+      text-align: left;
+    }
+
+    button.option:hover,
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn {
+      background: linear-gradient(180deg, #ffd6e2, #ffc2d3);
+      color: #6b2f42;
+      border: 2px solid #ffabc3;
+      margin-top: 12px;
+    }
+
+    .progress {
+      margin-top: 10px;
+      font-weight: 700;
+      font-size: .9rem;
+      color: #8a5a44;
+    }
+
+    .result {
+      margin-top: 14px;
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      background: #fff7db;
+      border: 2px dashed #f3ca6f;
+      display: none;
+    }
+
+    .quotes-grid,
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .quote {
+      background: #fff;
+      border: 2px solid #ffe1ad;
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      font-weight: 700;
+    }
+
+    .gallery-item {
+      background: #fff;
+      border: 2px solid #ffd9a2;
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .gallery-art {
+      font-size: 2.15rem;
+      margin-bottom: 8px;
+      animation: floaty 2.8s ease-in-out infinite;
+    }
+
+    footer {
+      text-align: center;
+      font-weight: 700;
+      opacity: 0.9;
+      margin: 18px 0 4px;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(-2deg); }
+    }
+
+    @keyframes floaty {
+      0%,100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @media (min-width: 700px) {
+      .wrap { padding-top: 24px; }
+      .card { padding: 24px; }
+      .quotes-grid,
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .options { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card hero">
+      <div class="blob" aria-hidden="true">
+        <span class="ear left"></span>
+        <span class="ear right"></span>
+        <div class="face">
+          <span class="eye"></span>
+          <span class="eye"></span>
+        </div>
+        <span class="nose"></span>
+      </div>
+      <h1>Benvenuto nel mondo di Pompompurin! 💛</h1>
+      <p class="lead">Un angolino super kawaii pieno di coccole, snack e vibes rotondose.</p>
+      <span class="tag">Pompompurin approved ✨</span>
+    </section>
+
+    <section class="card about">
+      <h2>Chi è Pompompurin?</h2>
+      <p>
+        Pompompurin è il cagnolino golden retriever più dolce dell'universo Sanrio: ama dormire,
+        mangiare dolcetti e rilassarsi con gli amici. Ha un baschetto marrone iconico,
+        un faccino tenerissimo e una missione importante: portare pucciosità ovunque!
+      </p>
+    </section>
+
+    <section class="card quiz" id="quizCard">
+      <h2>🎮 Sei più Pompompurin di Edo?</h2>
+      <div id="quizArea">
+        <p class="question-title" id="questionTitle"></p>
+        <div class="options" id="options"></div>
+        <div class="progress" id="progress"></div>
+      </div>
+      <div class="result" id="resultBox"></div>
+      <button class="btn" id="restartBtn" style="display:none;">Rigioca 💫</button>
+    </section>
+
+    <section class="card">
+      <h2>Edo Section 😂</h2>
+      <div class="quotes-grid">
+        <div class="quote">"La mia ragazza dice che ci assomiglio... e non so se essere orgoglioso o preoccupato"</div>
+        <div class="quote">"Avere le guance rotonde è un superpotere, non un difetto"</div>
+        <div class="quote">"Pompompurin vibes only 🐹"</div>
+        <div class="quote">"Se mi vedi con uno snack in mano, è canonico lore da Pompompurin"</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Gallery Kawaii 📸</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item"><div class="gallery-art">🍮🐶✨</div>Pompompurin energy a colazione</div>
+        <div class="gallery-item"><div class="gallery-art">😴💤</div>Modalità sonnellino professionale</div>
+        <div class="gallery-item"><div class="gallery-art">🧁🎀</div>Snack + pucciosità = perfezione</div>
+        <div class="gallery-item"><div class="gallery-art">🫶💛</div>Edo-core ma in versione Sanrio</div>
+      </div>
+    </section>
+
+    <footer>Fatto con zucchero, crema e un pizzico di meme ✨</footer>
+  </main>
+
+  <script>
+    const quizData = [
+      {
+        q: "Quante ore al giorno dormi?",
+        a: [
+          { text: "Più di 9: sonnellino è vita", type: "p" },
+          { text: "7-8 ore, ma con power nap extra", type: "e" },
+          { text: "Dormire? cos'è?", type: "e" }
+        ]
+      },
+      {
+        q: "Qual è il tuo snack preferito?",
+        a: [
+          { text: "Budino/cose morbide e dolci", type: "p" },
+          { text: "Patatine o pizza fredda", type: "e" },
+          { text: "Qualunque cosa ci sia nel frigo", type: "e" }
+        ]
+      },
+      {
+        q: "Come reagisci quando qualcuno ti chiama carino?",
+        a: [
+          { text: "Sorrido e faccio gli occhioni", type: "p" },
+          { text: "Fingo indifferenza ma sono felice", type: "e" },
+          { text: "Rispondo: “ovvio” 😎", type: "e" }
+        ]
+      },
+      {
+        q: "Programma ideale del weekend?",
+        a: [
+          { text: "Relax, copertina e snack", type: "p" },
+          { text: "Uscita + cibo + meme", type: "e" },
+          { text: "Sessione gaming infinita", type: "e" }
+        ]
+      },
+      {
+        q: "Quanto sei coccoloso nella vita quotidiana?",
+        a: [
+          { text: "100% marshmallow mode", type: "p" },
+          { text: "Dipende dal caffè", type: "e" },
+          { text: "Solo con le persone giuste", type: "p" }
+        ]
+      }
+    ];
+
+    const questionTitle = document.getElementById("questionTitle");
+    const optionsEl = document.getElementById("options");
+    const progressEl = document.getElementById("progress");
+    const resultBox = document.getElementById("resultBox");
+    const restartBtn = document.getElementById("restartBtn");
+    const quizArea = document.getElementById("quizArea");
+
+    let i = 0;
+    let scoreP = 0;
+    let scoreE = 0;
+
+    function renderQuestion() {
+      const current = quizData[i];
+      questionTitle.textContent = current.q;
+      optionsEl.innerHTML = "";
+
+      current.a.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.textContent = opt.text;
+        btn.addEventListener("click", () => choose(opt.type));
+        optionsEl.appendChild(btn);
+      });
+
+      progressEl.textContent = `Domanda ${i + 1} di ${quizData.length}`;
+    }
+
+    function choose(type) {
+      if (type === "p") scoreP++;
+      else scoreE++;
+      i++;
+
+      if (i < quizData.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      quizArea.style.display = "none";
+      resultBox.style.display = "block";
+      restartBtn.style.display = "inline-block";
+
+      let title = "";
+      let text = "";
+
+      if (scoreP >= scoreE + 2) {
+        title = "Sei Pompompurin al 100%! 🍮";
+        text = "Morbidə, coccolosə e snack-lover ufficiale. Il baschetto marrone ti aspetta.";
+      } else if (scoreE >= scoreP + 2) {
+        title = "Sei Team Edo con vibes Purin 😎";
+        text = "Hai energia da Edo, ma con una dose segreta di pucciosità Sanrio.";
+      } else {
+        title = "Sei un mix perfetto: EdoPurìn ✨";
+        text = "50% chill, 50% tenerone: praticamente la combo leggendaria.";
+      }
+
+      resultBox.innerHTML = `<h3>${title}</h3><p>${text}</p><p><strong>Punti Pompompurin:</strong> ${scoreP} · <strong>Punti Edo:</strong> ${scoreE}</p>`;
+    }
+
+    restartBtn.addEventListener("click", () => {
+      i = 0;
+      scoreP = 0;
+      scoreE = 0;
+      resultBox.style.display = "none";
+      restartBtn.style.display = "none";
+      quizArea.style.display = "block";
+      renderQuestion();
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>
